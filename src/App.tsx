@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import GitHubActivity from './GitHubActivity';
+import LondonScene from './LondonScene';
 import {
   education,
   industry,
@@ -95,131 +96,134 @@ export default function App() {
   const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
 
   return (
-    <div className="page">
-      <header>
-        <img src={asset(profile.photo)} alt="Portrait of Shayan Bali" />
-        <div>
-          <h1>{profile.name}</h1>
-          <p>
-            {profile.role}
-            <br />
-            <a href={profile.affiliation.url}>{profile.affiliation.label}</a>
-            <br />
-            {profile.location}
-          </p>
-        </div>
-        <ul className="contact">
-          <li>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          </li>
-          <li>
-            <a href={asset(profile.cv)}>Curriculum vitae (PDF)</a>
-          </li>
-          {profile.links.map((l) => (
-            <li key={l.url}>
-              <a href={l.url}>{l.label}</a>
+    <>
+      <div className="page">
+        <header>
+          <img src={asset(profile.photo)} alt="Portrait of Shayan Bali" />
+          <div>
+            <h1>{profile.name}</h1>
+            <p>
+              {profile.role}
+              <br />
+              <a href={profile.affiliation.url}>{profile.affiliation.label}</a>
+              <br />
+              {profile.location}
+            </p>
+          </div>
+          <ul className="contact">
+            <li>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
             </li>
-          ))}
-        </ul>
-      </header>
+            <li>
+              <a href={asset(profile.cv)}>Curriculum vitae (PDF)</a>
+            </li>
+            {profile.links.map((l) => (
+              <li key={l.url}>
+                <a href={l.url}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </header>
 
-      <div className="content">
-        <nav aria-label="Sections">
-          {nav.map(([id, label]) => (
-            <a key={id} href={`#${id}`}>
-              {label}
-            </a>
-          ))}
-        </nav>
+        <div className="content">
+          <nav aria-label="Sections">
+            {nav.map(([id, label]) => (
+              <a key={id} href={`#${id}`}>
+                {label}
+              </a>
+            ))}
+          </nav>
 
-        <main>
-          <Section id="about" title="About">
-            <p>
-              I am an Applied AI Research Scientist at Thomson Reuters, where I work on automated prompt optimization,
-              memory-augmented LLMs and agentic evaluation. I also co-founded{' '}
-              <a href="https://yoyo-research-group.github.io/index.html">Yoyo Research Group</a>, an independent group
-              studying bias, fairness and evaluation in language, multimodal and speech models.
-            </p>
-            <p>
-              I hold an M.Sc. in Advanced Computing with Distinction from King’s College London and a B.Sc. in Computer
-              Engineering from Amirkabir University of Technology. Much of my research builds datasets and benchmarks
-              for Persian and other under-represented languages.
-            </p>
-            <h3>Research interests</h3>
-            <ul className="interests">
-              {interests.map((i) => (
-                <li key={i}>{i}</li>
+          <main>
+            <Section id="about" title="About">
+              <p>
+                I am an Applied AI Research Scientist at Thomson Reuters, where I work on automated prompt optimization,
+                memory-augmented LLMs and agentic evaluation. I also co-founded{' '}
+                <a href="https://yoyo-research-group.github.io/index.html">Yoyo Research Group</a>, an independent group
+                studying bias, fairness and evaluation in language, multimodal and speech models.
+              </p>
+              <p>
+                I hold an M.Sc. in Advanced Computing with Distinction from King’s College London and a B.Sc. in Computer
+                Engineering from Amirkabir University of Technology. Much of my research builds datasets and benchmarks
+                for Persian and other under-represented languages.
+              </p>
+              <h3>Research interests</h3>
+              <ul className="interests">
+                {interests.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+            </Section>
+
+            <Section id="publications" title="Publications">
+              <p className="hint">
+                * Equal contribution. See also <a href={profile.links[0].url}>Google Scholar</a>.
+              </p>
+              {years.map((year) => (
+                <div className="row" key={year}>
+                  <p className="when">{year}</p>
+                  <ol>
+                    {publications
+                      .filter((p) => p.year === year)
+                      .map((p) => (
+                        <li key={p.title}>
+                          <h3>{p.title}</h3>
+                          <Authors names={p.authors} />
+                          <p className="venue">
+                            <em>{p.venue}</em>
+                            {p.note && <strong> ({p.note})</strong>}
+                          </p>
+                          <Links links={p.links} />
+                        </li>
+                      ))}
+                  </ol>
+                </div>
               ))}
-            </ul>
-          </Section>
-
-          <Section id="publications" title="Publications">
-            <p className="hint">
-              * Equal contribution. See also <a href={profile.links[0].url}>Google Scholar</a>.
-            </p>
-            {years.map((year) => (
-              <div className="row" key={year}>
-                <p className="when">{year}</p>
+              <div className="row">
+                <p className="when">Under review</p>
                 <ol>
-                  {publications
-                    .filter((p) => p.year === year)
-                    .map((p) => (
-                      <li key={p.title}>
-                        <h3>{p.title}</h3>
-                        <Authors names={p.authors} />
-                        <p className="venue">
-                          <em>{p.venue}</em>
-                          {p.note && <strong> ({p.note})</strong>}
-                        </p>
-                        <Links links={p.links} />
-                      </li>
-                    ))}
+                  {underReview.map((p) => (
+                    <li key={p.title}>
+                      <h3>{p.title}</h3>
+                      <p className="venue">{p.detail}</p>
+                    </li>
+                  ))}
                 </ol>
               </div>
-            ))}
-            <div className="row">
-              <p className="when">Under review</p>
-              <ol>
-                {underReview.map((p) => (
-                  <li key={p.title}>
-                    <h3>{p.title}</h3>
-                    <p className="venue">{p.detail}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </Section>
+            </Section>
 
-          <Section id="research" title="Research experience">
-            <Entries items={research} />
-          </Section>
-          <Section id="industry" title="Industry experience">
-            <Entries items={industry} />
-          </Section>
-          <Section id="education" title="Education">
-            <Entries items={education} />
-          </Section>
-          <Section id="projects" title="Selected projects">
-            <Entries items={projects} />
-          </Section>
-          <Section id="service" title="Service and teaching">
-            <Entries items={service} />
-          </Section>
-          <Section id="skills" title="Skills">
-            {skills.map((s) => (
-              <div className="row" key={s.label}>
-                <p className="when">{s.label}</p>
-                <p>{s.items}</p>
-              </div>
-            ))}
-          </Section>
-          <Section id="github" title="GitHub activity">
-            <GitHubActivity />
-          </Section>
-        </main>
+            <Section id="research" title="Research experience">
+              <Entries items={research} />
+            </Section>
+            <Section id="industry" title="Industry experience">
+              <Entries items={industry} />
+            </Section>
+            <Section id="education" title="Education">
+              <Entries items={education} />
+            </Section>
+            <Section id="projects" title="Selected projects">
+              <Entries items={projects} />
+            </Section>
+            <Section id="service" title="Service and teaching">
+              <Entries items={service} />
+            </Section>
+            <Section id="skills" title="Skills">
+              {skills.map((s) => (
+                <div className="row" key={s.label}>
+                  <p className="when">{s.label}</p>
+                  <p>{s.items}</p>
+                </div>
+              ))}
+            </Section>
+            <Section id="github" title="GitHub activity">
+              <GitHubActivity />
+            </Section>
+          </main>
 
-        <footer>Last updated December 2026</footer>
+          <footer>Last updated December 2026</footer>
+        </div>
       </div>
-    </div>
+      <LondonScene />
+    </>
   );
 }

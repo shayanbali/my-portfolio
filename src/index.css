@@ -350,6 +350,48 @@ footer {
   font-size: 15px;
 }
 
+.scene {
+  position: relative;
+  height: 432px;
+  overflow: hidden;
+}
+
+.scene canvas {
+  display: block;
+  height: 100%;
+  image-rendering: pixelated;
+  mask-image: linear-gradient(transparent, #000 14%);
+}
+
+.scene-controls {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: 16px;
+  display: flex;
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.scene-controls button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.scene-controls button:hover {
+  color: var(--link);
+}
+
+.scene-controls button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -4px;
+}
+
 @media (prefers-color-scheme: light) {
   /* Lets the photo's white backdrop take on the page colour. */
   header img {
@@ -379,6 +421,10 @@ footer {
 }
 
 @media (max-width: 560px) {
+  .scene {
+    height: 324px;
+  }
+
   .code {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
@@ -399,7 +445,8 @@ footer {
 }
 
 @media print {
-  nav {
+  nav,
+  .scene {
     display: none;
   }
 
