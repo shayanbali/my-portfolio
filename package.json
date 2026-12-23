@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "npm run build",
+    "github-data": "node scripts/github-data.mjs",
+    "predeploy": "npm run github-data && npm run build",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {

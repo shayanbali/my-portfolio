@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import GitHubActivity from './GitHubActivity';
 import {
   education,
   industry,
@@ -24,6 +25,7 @@ const nav = [
   ['education', 'Education'],
   ['projects', 'Projects'],
   ['service', 'Service'],
+  ['github', 'GitHub'],
 ];
 
 function Links({ links }: { links?: Link[] }) {
@@ -210,6 +212,9 @@ export default function App() {
                 <p>{s.items}</p>
               </div>
             ))}
+          </Section>
+          <Section id="github" title="GitHub activity">
+            <GitHubActivity />
           </Section>
         </main>
 
