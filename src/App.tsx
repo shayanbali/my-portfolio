@@ -97,6 +97,7 @@ export default function App() {
 
   return (
     <>
+      <LondonScene />
       <div className="page">
         <header>
           <img src={asset(profile.photo)} alt="Portrait of Shayan Bali" />
@@ -223,7 +224,6 @@ export default function App() {
           <footer>Last updated December 2026</footer>
         </div>
       </div>
-      <LondonScene />
     </>
   );
 }
