@@ -352,7 +352,7 @@ footer {
 
 .scene {
   position: relative;
-  height: 324px;
+  height: 432px;
   overflow: hidden;
 }
 
@@ -360,7 +360,7 @@ footer {
   display: block;
   height: 100%;
   image-rendering: pixelated;
-  mask-image: linear-gradient(#000 88%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%);
 }
 
 .scene-controls {
@@ -422,7 +422,7 @@ footer {
 
 @media (max-width: 560px) {
   .scene {
-    height: 216px;
+    height: 324px;
   }
 
   .code {
