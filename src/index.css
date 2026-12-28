@@ -176,7 +176,10 @@ footer {
 
 .hint {
   font-size: 16px;
-  margin-bottom: 20px;
+}
+
+.hint + .links {
+  margin-bottom: 22px;
 }
 
 .row {

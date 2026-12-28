@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import GitHubActivity from './GitHubActivity';
 import LondonScene from './LondonScene';
 import {
+  awards,
+  citations,
   education,
   industry,
   interests,
@@ -10,7 +12,6 @@ import {
   publications,
   research,
   service,
-  skills,
   underReview,
   type Entry,
   type Link,
@@ -25,6 +26,7 @@ const nav = [
   ['industry', 'Industry'],
   ['education', 'Education'],
   ['projects', 'Projects'],
+  ['awards', 'Awards'],
   ['service', 'Service'],
   ['github', 'GitHub'],
 ];
@@ -76,6 +78,11 @@ function Entries({ items }: { items: Entry[] }) {
                 {e.place && `, ${e.place}`}
               </p>
             )}
+            {e.supervisor && (
+              <p className="org">
+                Supervisor: <a href={e.supervisor.url}>{e.supervisor.label}</a>
+              </p>
+            )}
             {e.points.length === 1 && <p>{e.points[0]}</p>}
             {e.points.length > 1 && (
               <ul>
@@ -93,7 +100,10 @@ function Entries({ items }: { items: Entry[] }) {
 }
 
 export default function App() {
-  const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+  const groups = [
+    { label: 'First or co-first author', items: publications.filter((p) => p.lead) },
+    { label: 'Other selected', items: publications.filter((p) => !p.lead) },
+  ];
 
   return (
     <>
@@ -137,9 +147,9 @@ export default function App() {
           <main>
             <Section id="about" title="About">
               <p>
-                I am an Applied AI Research Scientist at Thomson Reuters, where I work on automated prompt optimization,
-                memory-augmented LLMs and agentic evaluation. I also co-founded{' '}
-                <a href="https://yoyo-research-group.github.io/index.html">Yoyo Research Group</a>, an independent group
+                I am an Applied AI Research Scientist Intern at Thomson Reuters, where I work on automated prompt refinement,
+                memory-augmented LLMs and agentic evaluation of legal AI. I also co-founded{' '}
+                <a href="https://yoyo-research-group.github.io/index.html">YoYo Research Group</a>, an independent group
                 studying bias, fairness and evaluation in language, multimodal and speech models.
               </p>
               <p>
@@ -157,15 +167,14 @@ export default function App() {
 
             <Section id="publications" title="Publications">
               <p className="hint">
-                * Equal contribution. See also <a href={profile.links[0].url}>Google Scholar</a>.
+                {citations.summary}. * marks equal contribution.
               </p>
-              {years.map((year) => (
-                <div className="row" key={year}>
-                  <p className="when">{year}</p>
+              <Links links={citations.links} />
+              {groups.map((group) => (
+                <div className="row" key={group.label}>
+                  <p className="when">{group.label}</p>
                   <ol>
-                    {publications
-                      .filter((p) => p.year === year)
-                      .map((p) => (
+                    {group.items.map((p) => (
                         <li key={p.title}>
                           <h3>{p.title}</h3>
                           <Authors names={p.authors} />
@@ -204,16 +213,11 @@ export default function App() {
             <Section id="projects" title="Selected projects">
               <Entries items={projects} />
             </Section>
-            <Section id="service" title="Service and teaching">
-              <Entries items={service} />
+            <Section id="awards" title="Awards and distinctions">
+              <Entries items={awards} />
             </Section>
-            <Section id="skills" title="Skills">
-              {skills.map((s) => (
-                <div className="row" key={s.label}>
-                  <p className="when">{s.label}</p>
-                  <p>{s.items}</p>
-                </div>
-              ))}
+            <Section id="service" title="Service, teaching and outreach">
+              <Entries items={service} />
             </Section>
             <Section id="github" title="GitHub activity">
               <GitHubActivity />
