@@ -157,6 +157,10 @@ export default function App() {
                 Engineering from Amirkabir University of Technology. Much of my research builds datasets and benchmarks
                 for Persian and other under-represented languages.
               </p>
+              <p>
+                Feel free to reach out at <a href={`mailto:${profile.email}`}>{profile.email}</a> about research, collaborations
+                or opportunities.
+              </p>
               <h3>Research interests</h3>
               <ul className="interests">
                 {interests.map((i) => (
